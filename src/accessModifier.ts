@@ -20,6 +20,15 @@ class BkashAcc{
         this.balance +=amount
         return `deposit ${amount} taka successfull!`
     }
+    withdraw(amount:number):string{
+        if(this.balance<amount){
+            return "Insuficient balance"
+        }
+        else{
+            this.balance -= amount
+            return `withdrawn ${amount} successful`
+        }
+    }
 
 
 }
@@ -27,5 +36,7 @@ class BkashAcc{
 const sabbir = new BkashAcc(121,"sabbir",32321,3500)
 console.log(sabbir.getAmount(32321))
 console.log(sabbir.deposit(1000))
+console.log(sabbir.getAmount(32321))
+console.log(sabbir.withdraw(500))
 console.log(sabbir.getAmount(32321))
 

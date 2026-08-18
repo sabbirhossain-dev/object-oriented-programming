@@ -21,9 +21,20 @@ class BkashAcc {
         this.balance += amount;
         return `deposit ${amount} taka successfull!`;
     }
+    withdraw(amount) {
+        if (this.balance < amount) {
+            return "Insuficient balance";
+        }
+        else {
+            this.balance -= amount;
+            return `withdrawn ${amount} successful`;
+        }
+    }
 }
 const sabbir = new BkashAcc(121, "sabbir", 32321, 3500);
 console.log(sabbir.getAmount(32321));
 console.log(sabbir.deposit(1000));
+console.log(sabbir.getAmount(32321));
+console.log(sabbir.withdraw(500));
 console.log(sabbir.getAmount(32321));
 //# sourceMappingURL=accessModifier.js.map
